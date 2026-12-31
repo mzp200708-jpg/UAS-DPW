@@ -1,0 +1,168 @@
+/* Warna dari Jane Doe */
+:root {
+  --hitam: #1f252b;
+  --panel: #2b333a;
+  --sage: #6f817b;
+  --marun: #8e2430;
+  --krem: #e9e0cf;
+  --abu: #b8bcbc;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--hitam);
+  color: var(--krem);
+}
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 220px;
+  padding: 24px 16px;
+  background: var(--panel);
+  border-right: 3px solid var(--marun);
+}
+
+.sidebar h2 { margin-bottom: 24px; color: var(--krem); }
+
+.sidebar nav { display: flex; flex-direction: column; gap: 8px; }
+
+.sidebar a {
+  padding: 11px 14px;
+  border-radius: 8px;
+  color: var(--abu);
+  text-decoration: none;
+}
+
+.sidebar a:hover { background: var(--sage); color: var(--hitam); }
+.sidebar a.aktif { background: var(--marun); color: var(--krem); }
+
+/* KONTEN */
+.konten { margin-left: 220px; padding: 32px; }
+h1 { margin-bottom: 24px; }
+.konten a { color: var(--krem); }
+
+/* MODEL 3D: di sisi kanan (hanya halaman yang memakainya) */
+model-viewer {
+  position: fixed;
+  top: 15vh;
+  right: 0;
+  width: 35% !important;
+  height: 100vh !important;
+}
+
+model-viewer ~ .konten { margin-right: 35%; }
+
+/* KARTU RINGKASAN */
+.ringkasan {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kartu {
+  padding: 20px;
+  background: var(--panel);
+  border-top: 4px solid var(--sage);
+  border-radius: 10px;
+}
+
+.kartu h3 { font-size: 14px; color: var(--abu); }
+.kartu p { font-size: 32px; font-weight: bold; }
+
+/* TABEL */
+table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+  background: var(--panel);
+}
+
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--sage);
+}
+
+th { background: var(--sage); color: var(--hitam); }
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.badge.tersedia { background: var(--sage); color: var(--hitam); }
+.badge.habis { background: var(--marun); color: var(--krem); }
+
+/* TOMBOL */
+.btn-tambah,
+.btn-edit,
+.btn-hapus,
+button {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn-tambah, button[type="submit"] { background: var(--marun); color: var(--krem); }
+.btn-edit { background: var(--sage); }
+.konten .btn-edit { color: var(--hitam); }
+.btn-hapus { background: transparent; border-color: var(--marun); color: var(--krem); }
+.btn-tambah:hover, .btn-edit:hover, button:hover { filter: brightness(1.2); }
+
+/* FORM */
+form {
+  max-width: 520px;
+  padding: 24px;
+  background: var(--panel);
+  border-radius: 10px;
+}
+
+label { display: block; margin: 14px 0 6px; }
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--hitam);
+  color: var(--krem);
+  border: 1px solid var(--sage);
+  border-radius: 8px;
+  font: inherit;
+}
+
+form button { margin: 20px 12px 0 0; }
+
+/* HP */
+@media (max-width: 800px) {
+  .sidebar {
+    position: static;
+    width: 100%;
+    border-right: none;
+    border-bottom: 3px solid var(--marun);
+  }
+
+  .sidebar nav { flex-direction: row; flex-wrap: wrap; }
+
+  model-viewer {
+    position: static;
+    display: block;
+    width: 100% !important;
+    height: 60vh !important;
+  }
+
+  .konten,
+  model-viewer ~ .konten { margin: 0; padding: 20px; overflow-x: auto; }
+}

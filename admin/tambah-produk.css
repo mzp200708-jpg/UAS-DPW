@@ -1,0 +1,184 @@
+:root {
+  --biru: #bfe4f2;
+  --pink-muda: #efc6e2;
+  --pink: #ee1e6e;
+  --ungu: #2e1f5e;
+  --form: rgba(248, 215, 236, 0.9);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--ungu);
+  background: linear-gradient(var(--biru), var(--pink-muda) 70%) fixed;
+}
+
+/* gambar di sisi kanan, utuh */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: calc(100% - 220px);
+  z-index: -1;
+  background: url("lucyana.jpg") right bottom / contain no-repeat;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 220px;
+  padding: 24px 16px;
+  background: var(--ungu);
+  border-right: 4px solid var(--pink);
+  color: var(--pink-muda);
+}
+
+.sidebar h2 { margin-bottom: 24px; }
+.sidebar nav { display: flex; flex-direction: column; gap: 8px; }
+
+.sidebar a {
+  padding: 11px 14px;
+  border-radius: 20px;
+  color: var(--pink-muda);
+  text-decoration: none;
+}
+
+.sidebar a:hover { background: var(--biru); color: var(--ungu); }
+.sidebar a.aktif { background: var(--pink); color: #fff; }
+
+.konten { margin-left: 220px; padding: 32px; }
+h1 { margin-bottom: 20px; }
+
+form {
+  max-width: 440px;
+  padding: 24px;
+  background: var(--form);
+  border: 3px solid var(--pink);
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(46, 31, 94, 0.2);
+}
+
+label { display: block; margin: 14px 0 6px; font-weight: 600; }
+label:first-child { margin-top: 0; }
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid var(--pink-muda);
+  border-radius: 12px;
+  background: #fdeef7;
+  color: var(--ungu);
+  font: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--pink);
+}
+
+button,
+form a {
+  display: inline-block;
+  margin: 20px 10px 0 0;
+  padding: 10px 24px;
+  border: 2px solid var(--pink);
+  border-radius: 25px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/* warna diambil langsung dari tepi gambar */
+body {
+  background: linear-gradient(
+    #b5e2eb 0%,
+    #dbc9e9 25%,
+    #f0c7e9 50%,
+    #efcfe5 75%,
+    #ebd0df 100%
+  ) fixed;
+}
+
+/* pudaran tepi kiri dibuat lebih panjang dan halus */
+body::before {
+  -webkit-mask-image: linear-gradient(to right,
+    transparent 0%, rgba(0,0,0,0.3) 15%, rgba(0,0,0,0.75) 28%, #000 42%);
+  mask-image: linear-gradient(to right,
+    transparent 0%, rgba(0,0,0,0.3) 15%, rgba(0,0,0,0.75) 28%, #000 42%);
+}/* warna diambil langsung dari tepi gambar */
+body {
+  background: linear-gradient(
+    #b5e2eb 0%,
+    #dbc9e9 25%,
+    #f0c7e9 50%,
+    #efcfe5 75%,
+    #ebd0df 100%
+  ) fixed;
+}
+
+/* pudaran tepi kiri dibuat lebih panjang dan halus */
+body::before {
+  -webkit-mask-image: linear-gradient(to right,
+    transparent 0%, rgba(0,0,0,0.3) 15%, rgba(0,0,0,0.75) 28%, #000 42%);
+  mask-image: linear-gradient(to right,
+    transparent 0%, rgba(0,0,0,0.3) 15%, rgba(0,0,0,0.75) 28%, #000 42%);
+}
+
+button { background: var(--pink); color: #fff; }
+form a { color: var(--pink); }
+button:hover { filter: brightness(1.15); }
+
+@media (max-width: 800px) {
+  body::before { width: 100%; opacity: 0.35; }
+
+  .sidebar {
+    position: static;
+    width: 100%;
+    border-right: none;
+    border-bottom: 4px solid var(--pink);
+  }
+
+  .sidebar nav { flex-direction: row; flex-wrap: wrap; }
+  .konten { margin-left: 0; padding: 20px; }
+}
+
+@media (max-width: 800px) {
+  body::before {
+    inset: 0;
+    width: auto;
+    height: auto;
+    max-width: none;
+    aspect-ratio: auto;
+    opacity: 0.35;
+    background-position: center bottom;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  form {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 800px) {
+  /* matikan background di HP */
+  body::before {
+    display: none;
+  }
+
+  /* Lucy tampil utuh di atas judul */
+  .konten::before {
+    content: "";
+    display: block;
+    height: 320px;
+    margin-bottom: 16px;
+    background: url("lucyana.jpg") center / contain no-repeat;
+  }
+}

@@ -1,0 +1,277 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #fff5e9;
+  background-color: #21140f;
+}
+
+/* BAR ATAS: nama, menu pink, dark mode di ujung */
+.atas {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  padding: 12px 20px;
+  background: rgba(35, 20, 13, 0.97);
+}
+
+.atas h1 {
+  font-size: 24px;
+  color: #ffe0b7;
+  white-space: nowrap;
+}
+
+.atas nav {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+nav a,
+.skip-link {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 8px;
+  background: #ff69b4;
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+nav a:hover,
+.skip-link:hover {
+  background: #e46ead;
+}
+
+.atas nav button.tombol-gelap {
+  margin-left: auto;
+  background: #ff69b4;
+}
+.atas nav button.tombol-menu {
+  background: #ff69b4;
+  border-color: #fff;
+}
+
+/* BACKGROUND DAN ISI */
+.page-wrapper {
+  min-height: 100vh;
+  padding: 24px 45px 35px;
+  background: url("./wife2.webp") left top / 2600px auto no-repeat;
+}
+
+#tentang {
+  display: none;
+} /* bagian kosong */
+
+.judul,
+.menu {
+  width: 100%;
+  max-width: 900px;
+}
+
+.judul {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 90px;
+  margin-bottom: 15px;
+  padding: 10px 20px;
+  background: rgba(35, 20, 13, 0.82);
+  border: 1px solid rgba(255, 220, 180, 0.4);
+  border-radius: 15px;
+}
+
+.judul h2 {
+  color: #ffd39b;
+  font-size: 22px;
+}
+.judul span {
+  color: #fff5e9;
+}
+
+/* KARTU MENU */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 14px;
+  background: rgba(39, 23, 16, 0.82);
+  border: 1px solid rgba(255, 220, 180, 0.4);
+  border-radius: 17px;
+}
+
+.item {
+  padding: 8px;
+  text-align: center;
+  background: rgba(255, 245, 230, 0.1);
+  border: 1px solid rgba(255, 225, 195, 0.2);
+  border-radius: 11px;
+  transition: 0.2s;
+}
+
+.item:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 220, 180, 0.18);
+}
+.item a {
+  display: block;
+}
+.item img {
+  display: block;
+  width: 100%;
+  height: 115px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.item h3 {
+  margin-top: 9px;
+  font-size: 13px;
+  color: #ffe0b7;
+}
+.item p {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffc477;
+}
+
+.button-container {
+  max-width: 900px;
+  margin-top: 18px;
+  text-align: center;
+}
+
+.btn-pink {
+  display: inline-block;
+  padding: 15px 30px;
+  border-radius: 25px;
+  background: hotpink;
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.btn-pink:hover {
+  background: deeppink;
+}
+
+/* FOOTER */
+footer {
+  padding: 20px;
+  text-align: center;
+  background: rgba(35, 20, 13, 0.97);
+}
+
+footer a {
+  margin: 0 8px;
+  color: #ffc477;
+}
+
+/* DARK MODE: tetap warna cokelat */
+html:root.gelap :is(.atas, footer) {
+  background: #160d08 !important;
+}
+html:root.gelap .atas nav {
+  background: transparent !important;
+}
+html:root.gelap .item {
+  background: rgba(35, 20, 13, 0.92) !important;
+  border-color: #6b4a35;
+}
+
+/* HP */
+@media (max-width: 800px) {
+  .atas {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .atas nav {
+    flex-basis: 100%;
+  }
+  .page-wrapper {
+    padding: 12px;
+    background-size: cover;
+    background-position: 70% top;
+  }
+  .menu {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* NAV GLASSMORPHISM */
+.atas {
+  background: rgba(35, 20, 13, 0.35);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  position: sticky; /* supaya efek kacanya kelihatan saat scroll */
+  top: 0;
+  z-index: 50;
+}
+
+.atas nav a {
+  background: rgba(255, 105, 180, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.atas nav a:hover {
+  background: rgba(255, 105, 180, 0.75);
+}
+
+html:root.gelap .atas {
+  background: rgba(22, 13, 8, 0.45) !important;
+}
+
+/* bisa digeser ke samping lagi (khusus laptop) */
+@media (min-width: 801px) {
+  .page-wrapper {
+    width: 1800px;
+  }
+
+  .atas,
+  footer {
+    position: sticky;
+    left: 0; /* tetap di layar saat digeser */
+    width: 100vw;
+  }
+
+  .atas {
+    padding-right: 36px;
+  }
+}
+
+/* dark mode: warna ungu seperti kartu */
+html:root.gelap .atas,
+html:root.gelap footer,
+html:root.gelap .judul,
+html:root.gelap .menu {
+  background: rgba(54, 47, 80, 0.88) !important;
+  border-color: #7d6fae;
+}
+
+html:root.gelap .item {
+  background: rgba(54, 47, 80, 0.85) !important;
+  border-color: #7d6fae;
+}
+
+html:root.gelap .atas nav {
+  background: transparent !important;
+}
+
+/* nav dan footer tetap di layar saat digeser */
+@media (min-width: 801px) {
+  body {
+    min-width: 1800px;
+  }
+}

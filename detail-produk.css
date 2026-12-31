@@ -1,0 +1,195 @@
+/* Warna diambil dari gambar */
+:root {
+  --pink: #f9c3d7;
+  --pink-kartu: rgba(255, 255, 255, 0.9);
+  --pink-tua: #9e1f52;
+  --biru: #a9d3f5;
+  --plum: #4a2440;
+  --kuning: #ffe27a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--plum);
+  background-color: var(--pink);
+}
+body {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Background memenuhi layar dan tetap terlihat saat halaman di-scroll. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+
+  background-image: url("./Kurumi Ebisuzawa.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+/* NAVBAR */
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 20px;
+  background: var(--plum);
+  border-bottom: 4px solid var(--biru);
+}
+
+nav a {
+  color: var(--pink);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 9px 20px;
+  border-radius: 25px;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  background: var(--pink);
+  color: var(--plum);
+}
+
+/* DAFTAR PRODUK: putih kombinasi plum */
+
+.item {
+  margin: 30px 0;
+  padding: 0 4% 20px;
+
+  background: linear-gradient(135deg, #f2f0f2, rgba(74, 36, 64, 0.1));
+
+  border-left: 6px solid var(--plum);
+  border-radius: 18px;
+
+  box-shadow: 0 5px 18px rgba(74, 36, 64, 0.12);
+}
+
+.item img {
+  float: left;
+  clear: left;
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  margin-top: 20px;
+
+  border: 3px solid var(--plum);
+  border-radius: 18px;
+}
+
+.item h3 {
+  margin: 0 0 0 170px;
+  padding-top: 24px;
+  font-size: 21px;
+  color: var(--plum);
+}
+
+.item p {
+  margin: 8px 0 0 170px;
+  line-height: 1.7;
+  color: #4a2440;
+}
+
+/* Garis pemisah plum */
+.item p::after {
+  content: "";
+  display: block;
+  clear: left;
+  margin-left: -170px;
+  padding-top: 20px;
+  border-bottom: 1px solid rgba(74, 36, 64, 0.35);
+}
+
+.item p:last-of-type::after {
+  border-bottom: none;
+}
+
+/* FOOTER */
+footer {
+  margin-top: auto;
+  padding: 18px;
+  text-align: center;
+  background: var(--plum);
+  color: var(--pink);
+  border-top: 4px solid var(--kuning);
+}
+
+footer a {
+  color: var(--kuning);
+  margin: 0 10px;
+}
+
+/* HP */
+@media (max-width: 600px) {
+  .item img {
+    width: 90px;
+    height: 90px;
+  }
+  .item h3,
+  .item p {
+    margin-left: 104px;
+  }
+  .item p::after {
+    margin-left: -104px;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-container {
+    width: 94%;
+  }
+  .contact-content {
+    grid-template-columns: 1fr;
+  }
+  .contact-heading h1 {
+    font-size: 32px;
+  }
+  .contact-info,
+  .contact-form {
+    padding: 25px;
+  }
+  .contact-nav {
+    gap: 5px;
+    padding: 12px;
+  }
+  .contact-nav a {
+    padding: 9px 11px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-heading h1 {
+    font-size: 28px;
+  }
+  .contact-info h2,
+  .contact-form h2 {
+    font-size: 21px;
+  }
+  .contact-info,
+  .contact-form {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) and (orientation: portrait) {
+  .bg-video.bg-utama {
+    position: fixed;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+}
+

@@ -1,0 +1,126 @@
+:root {
+  --arang: #1b191a;
+  --panel: rgba(45, 39, 41, 0.85);
+  --merah: #d12d55;
+  --oranye: #f2a93b;
+  --krem: #f1e9dc;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--arang);
+  color: var(--krem);
+}
+
+/* gambar di kanan bawah, tepinya memudar */
+body::before {
+  content: "";
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: min(90vh, 55vw);
+  aspect-ratio: 1;
+  z-index: -1;
+  background: url("kikuri\ hiroi.jpg") center / contain no-repeat;
+  -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 70%, transparent 100%);
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 220px;
+  padding: 24px 16px;
+  background: #262123;
+  border-right: 4px solid var(--merah);
+}
+
+.sidebar h2 { margin-bottom: 24px; color: var(--oranye); }
+.sidebar nav { display: flex; flex-direction: column; gap: 8px; }
+
+.sidebar a {
+  padding: 11px 14px;
+  border-radius: 10px;
+  color: var(--krem);
+  text-decoration: none;
+}
+
+.sidebar a:hover { background: var(--oranye); color: var(--arang); }
+.sidebar a.aktif { background: var(--merah); color: var(--krem); }
+
+.konten { margin-left: 220px; padding: 32px; }
+h1 { margin-bottom: 20px; }
+
+form {
+  max-width: 440px;
+  padding: 24px;
+  background: var(--panel);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--merah);
+  border-radius: 18px;
+}
+
+label { display: block; margin: 14px 0 6px; font-weight: 600; }
+label:first-child { margin-top: 0; }
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  background: var(--arang);
+  color: var(--krem);
+  border: 1px solid #5a4a4e;
+  border-radius: 10px;
+  font: inherit;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--oranye);
+}
+
+button,
+form a {
+  display: inline-block;
+  margin: 20px 10px 0 0;
+  padding: 10px 22px;
+  border: 2px solid var(--merah);
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+button { background: var(--merah); color: var(--krem); }
+form a { color: var(--krem); }
+button:hover, form a:hover { filter: brightness(1.2); }
+
+/* HP: gambar pindah ke atas form */
+@media (max-width: 800px) {
+  body::before { display: none; }
+
+  .sidebar {
+    position: static;
+    width: 100%;
+    border-right: none;
+    border-bottom: 4px solid var(--merah);
+  }
+
+  .sidebar nav { flex-direction: row; flex-wrap: wrap; }
+  .konten { margin-left: 0; padding: 20px; }
+
+  .konten::before {
+    content: "";
+    display: block;
+    height: 260px;
+    margin-bottom: 16px;
+    background: url("kikuri\ hiroi.jpg") center / contain no-repeat;
+  }
+
+  form { max-width: 100%; }
+}

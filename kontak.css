@@ -1,0 +1,353 @@
+/* ========================================
+   WARNA TEMA (diambil dari video)
+======================================== */
+:root {
+  --plum-gelap: #1d0917;
+  --plum-kaca: rgba(45, 18, 38, 0.75);
+  --pink-neon: #f082d2;
+  --pink-muda: #ffb3d1;
+  --teks: #f8e6f0;
+  --garis: rgba(240, 130, 210, 0.45);
+  --cahaya: 0 0 25px rgba(230, 100, 200, 0.25);
+}
+
+/* 1. RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 2. HALAMAN DAN VIDEO BACKGROUND */
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+  background: var(--plum-gelap);
+}
+
+body {
+  position: relative;
+  min-height: max(100vh, 56.25vw);
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--teks);
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+
+.page-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.bg-video.bg-utama {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: auto;
+  display: block;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* 3. NAVBAR */
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 20px;
+  background: rgba(29, 9, 23, 0.75);
+  backdrop-filter: blur(10px);
+  border-bottom: 3px solid var(--pink-neon);
+  box-shadow: var(--cahaya);
+}
+
+nav a {
+  color: var(--teks);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 25px;
+  transition: 0.3s ease;
+}
+
+nav a:hover {
+  background: var(--pink-muda);
+  color: var(--plum-gelap);
+  transform: translateY(-2px);
+}
+
+/* 4. CONTAINER */
+.contact-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 30px auto;
+  flex: 1;
+}
+
+/* 5. HEADING */
+.contact-heading {
+  text-align: center;
+  margin-bottom: 40px;
+  text-shadow:
+    0 2px 8px var(--plum-gelap),
+    0 0 4px var(--plum-gelap);
+}
+
+.contact-badge {
+  display: inline-block;
+  background: var(--plum-kaca);
+  border: 1px solid var(--garis);
+  color: var(--pink-muda);
+  padding: 9px 20px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.contact-heading h1 {
+  font-size: 42px;
+  color: var(--pink-muda);
+  margin-bottom: 15px;
+}
+
+.contact-heading p {
+  max-width: 650px;
+  margin: auto;
+  line-height: 1.7;
+  color: #fff;
+}
+
+/* 6. KONTEN KONTAK */
+.contact-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: stretch;
+}
+
+.contact-info,
+.contact-form,
+.contact-cta {
+  background: var(--plum-kaca);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--garis);
+  border-radius: 22px;
+  box-shadow: var(--cahaya);
+}
+
+.contact-info,
+.contact-form {
+  padding: 35px;
+}
+
+.contact-info h2,
+.contact-form h2 {
+  color: var(--pink-muda);
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.contact-info > p,
+.contact-form > p {
+  color: var(--teks);
+  margin-bottom: 25px;
+  line-height: 1.6;
+}
+
+/* 7. INFORMASI KONTAK */
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 17px 0;
+  border-bottom: 1px solid rgba(240, 130, 210, 0.25);
+}
+
+.info-item:last-child {
+  border-bottom: none;
+}
+
+.info-item > span {
+  font-size: 25px;
+  background: rgba(240, 130, 210, 0.2);
+  border: 1px solid var(--garis);
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  flex-shrink: 0;
+}
+
+.info-item h3 {
+  color: var(--pink-muda);
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.info-item p {
+  color: var(--teks);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+/* 8. FORM PESAN */
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-form label {
+  color: var(--pink-muda);
+  font-weight: 600;
+  margin-bottom: 8px;
+  margin-top: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  background: rgba(20, 8, 18, 0.6);
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  transition: 0.3s ease;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #c9a3b9;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--pink-neon);
+  box-shadow: 0 0 10px rgba(255, 143, 199, 0.6);
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+/* 9. TOMBOL */
+.contact-button,
+.contact-cta a {
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e85cb4, #9b3fa8);
+  color: #fff;
+  font-weight: bold;
+  transition: 0.3s ease;
+}
+
+.contact-button {
+  margin-top: 22px;
+  padding: 14px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.contact-button:hover,
+.contact-cta a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 18px rgba(240, 130, 210, 0.7);
+}
+
+/* 10. CALL TO ACTION */
+.contact-cta {
+  text-align: center;
+  margin-top: 40px;
+  padding: 35px 25px;
+}
+
+.contact-cta h2 {
+  color: var(--pink-muda);
+  margin-bottom: 12px;
+}
+
+.contact-cta p {
+  color: var(--teks);
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+.contact-cta a {
+  display: inline-block;
+  text-decoration: none;
+  padding: 12px 25px;
+}
+
+/* 11. FOOTER */
+.contact-footer {
+  text-align: center;
+  padding: 22px;
+  margin-top: 30px;
+  background: rgba(29, 9, 23, 0.8);
+  color: var(--pink-muda);
+  border-top: 1px solid var(--garis);
+}
+
+/* 12. RESPONSIVE */
+@media (max-width: 768px) {
+  .contact-container {
+    width: 94%;
+  }
+  .contact-content {
+    grid-template-columns: 1fr;
+  }
+  .contact-heading h1 {
+    font-size: 32px;
+  }
+  .contact-info,
+  .contact-form {
+    padding: 25px;
+  }
+  .contact-nav {
+    gap: 5px;
+    padding: 12px;
+  }
+  .contact-nav a {
+    padding: 9px 11px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-heading h1 {
+    font-size: 28px;
+  }
+  .contact-info h2,
+  .contact-form h2 {
+    font-size: 21px;
+  }
+  .contact-info,
+  .contact-form {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) and (orientation: portrait) {
+  .bg-video.bg-utama {
+    position: fixed;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+}

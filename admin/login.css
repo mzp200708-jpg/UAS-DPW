@@ -1,0 +1,607 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+tml {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #4b302d;
+
+  /* Ganti nama file sesuai gambar background milikmu */
+  background-image:
+    linear-gradient(rgba(255, 239, 242, 0.22), rgba(255, 239, 242, 0.4)),
+    url("the herta.jpeg");
+
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 1600px;
+  background-attachment: scroll;
+
+  /* Menyusun halaman secara vertikal */
+  display: flex;
+  flex-direction: column;
+}
+
+/* ==========================================
+   1. RESET DAN PENGATURAN DASAR
+   ========================================== */
+
+/* Mengatur ukuran elemen agar konsisten */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Pengaturan dasar halaman */
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
+/* Background utama bertema The Herta */
+body {
+  min-height: 100vh;
+  padding: 35px 20px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #f4f0ff;
+
+  /* Gambar The Herta dan lapisan warna */
+  background-image:
+    linear-gradient(
+      120deg,
+      rgba(12, 11, 31, 0.25),
+      rgba(31, 23, 58, 0.15),
+      rgba(12, 11, 31, 0.48)
+    ),
+    url("the herta.jpeg");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* ==========================================
+   2. PANEL LOGIN UTAMA
+   ========================================== */
+
+/* Membuat panel seperti kaca ungu */
+main {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+  max-width: 460px;
+  padding: 42px 36px 32px;
+
+  background: linear-gradient(
+    145deg,
+    rgba(48, 39, 77, 0.88),
+    rgba(20, 18, 43, 0.9),
+    rgba(42, 31, 69, 0.87)
+  );
+
+  border: 1px solid rgba(210, 192, 255, 0.48);
+  border-radius: 24px;
+
+  /* Efek kaca transparan */
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  /* Bayangan panel */
+  box-shadow:
+    0 0 0 1px rgba(190, 163, 255, 0.08),
+    0 0 35px rgba(143, 109, 214, 0.24),
+    0 25px 70px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  /* Animasi saat halaman dibuka */
+  animation: panelMuncul 0.8s ease both;
+}
+
+/* Garis cahaya di bagian atas panel */
+main::before {
+  content: "";
+  position: absolute;
+
+  top: 0;
+  left: 18%;
+  width: 64%;
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #e8ddff,
+    #b49aef,
+    transparent
+  );
+
+  box-shadow: 0 0 12px #b49aef;
+}
+
+/* Ornamen bintang di sudut panel */
+main::after {
+  content: "✧";
+  position: absolute;
+
+  top: 15px;
+  right: 21px;
+
+  color: #e0d2ff;
+  font-size: 25px;
+
+  text-shadow: 0 0 12px #b49aef;
+
+  animation: bintangBerkilau 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ==========================================
+   3. JUDUL DAN TEKS
+   ========================================== */
+
+/* Judul utama */
+main h1 {
+  color: #f1e8ff;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 35px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-align: center;
+
+  margin-bottom: 10px;
+
+  text-shadow: 0 0 18px rgba(199, 184, 240, 0.3);
+}
+
+/* Subjudul */
+main h2 {
+  color: #d0bdfb;
+
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  text-align: center;
+
+  margin-bottom: 10px;
+}
+
+/* Teks deskripsi */
+main > p {
+  color: #c8bddf;
+
+  font-size: 13px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* Deskripsi pertama */
+main > h2 + p {
+  margin-bottom: 28px;
+}
+
+/* ==========================================
+   4. FORMULIR EMAIL DAN PASSWORD
+   ========================================== */
+
+/* Jarak antarbagian formulir */
+form > div {
+  margin-bottom: 20px;
+}
+
+/* Label input */
+form label {
+  display: block;
+
+  margin-bottom: 9px;
+
+  color: #e3d8ff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+/* Kolom email dan password */
+form input {
+  display: block;
+  width: 100%;
+
+  padding: 14px 15px;
+
+  color: #ffffff;
+  background: rgba(12, 10, 29, 0.62);
+
+  border: 1px solid rgba(190, 168, 240, 0.38);
+  border-radius: 11px;
+
+  outline: none;
+  font-family: inherit;
+  font-size: 14px;
+
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
+}
+
+/* Warna teks petunjuk */
+form input::placeholder {
+  color: #a99cbd;
+}
+
+/* Efek cahaya saat kolom dipilih */
+form input:focus {
+  background: rgba(29, 23, 52, 0.92);
+  border-color: #c8b4ff;
+
+  box-shadow:
+    0 0 0 3px rgba(174, 145, 240, 0.1),
+    0 0 18px rgba(153, 121, 220, 0.2);
+}
+
+/* ==========================================
+   5. TAUTAN LUPA PASSWORD
+   ========================================== */
+
+/* Posisi tautan lupa password */
+form > p {
+  text-align: right;
+  margin: -5px 0 22px;
+}
+
+/* Gaya tautan */
+main a {
+  color: #d0bcff;
+  text-decoration: none;
+
+  transition: color 0.25s ease;
+}
+
+/* Efek saat kursor berada di atas tautan */
+main a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* Ukuran teks tautan lupa password */
+form > p a {
+  font-size: 12px;
+}
+
+/* ==========================================
+   6. TOMBOL SIGN IN
+   ========================================== */
+
+/* Tombol login utama */
+form > button {
+  position: relative;
+  overflow: hidden;
+
+  display: block;
+  width: 100%;
+  padding: 14px;
+
+  color: #ffffff;
+  background: linear-gradient(110deg, #7458b0, #a18ad7, #7054aa);
+
+  border: 1px solid rgba(224, 210, 255, 0.55);
+  border-radius: 11px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 6px 20px rgba(100, 72, 159, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    filter 0.3s ease;
+}
+
+/* Kilau dekoratif pada tombol */
+form > button::before {
+  content: "";
+  position: absolute;
+
+  top: -50%;
+  left: -100%;
+  width: 45%;
+  height: 200%;
+
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(25deg);
+
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+/* Gerakan kilau ketika tombol disorot */
+form > button:hover::before {
+  left: 150%;
+}
+
+/* Efek hover tombol utama */
+form > button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+
+  box-shadow:
+    0 9px 25px rgba(141, 106, 218, 0.38),
+    0 0 15px rgba(190, 167, 255, 0.15);
+}
+
+/* Efek ketika tombol ditekan */
+form > button:active {
+  transform: translateY(0);
+}
+
+/* ==========================================
+   7. PEMISAH LOGIN SOSIAL
+   ========================================== */
+
+/* Teks OR CONTINUE WITH */
+main > p:nth-of-type(2) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin: 26px 0 20px;
+
+  color: #bfb1d8;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+/* Garis dekoratif kiri dan kanan */
+main > p:nth-of-type(2)::before,
+main > p:nth-of-type(2)::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+
+  background: linear-gradient(90deg, transparent, rgba(198, 177, 242, 0.5));
+}
+
+/* ==========================================
+   8. TOMBOL GOOGLE, X, FACEBOOK
+   ========================================== */
+
+/* Baris tombol sosial */
+
+.main div {
+  /* Pengaturan khusus di bawah menggunakan
+       selector sosial agar form tidak terpengaruh */
+}
+
+/* Membuat ketiga tombol tersusun horizontal */
+main > div:has(button[aria-label="Sign in with Google"]) {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 12px;
+
+  margin-bottom: 25px;
+}
+
+/* Kotak pembungkus tombol Google */
+main > div:has(button[aria-label="Sign in with Google"]) > a {
+  flex: 1;
+  min-width: 0;
+
+  display: flex;
+  text-decoration: none;
+}
+
+/* Gaya semua tombol sosial */
+/* ========================================
+   TOMBOL ALTERNATIF LOGIN BERBENTUK LINGKARAN
+======================================== */
+
+/* Mengatur wadah semua tombol alternatif login */
+main > div:has(button[aria-label="Sign in with Google"]) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Mengatur bentuk lingkaran setiap tombol */
+main button[aria-label^="Sign in with"],
+main > div button[aria-label="Sign in with Facebook"] {
+  width: 45px;
+  height: 45px;
+  min-width: 45px;
+  padding: 0;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 1px solid #dddddd;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* Menyembunyikan gambar Google yang lama di HTML */
+main button[aria-label="Sign in with Google"] img {
+  display: none;
+}
+
+/* Memasukkan logo Google melalui CSS */
+main button[aria-label="Sign in with Google"]::before {
+  content: "";
+  width: 24px;
+  height: 24px;
+  background-image: url("https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+/* Memasukkan logo X melalui CSS */
+main button[aria-label="Sign in with X"] {
+  font-size: 0;
+}
+
+main button[aria-label="Sign in with X"]::before {
+  content: "";
+  width: 22px;
+  height: 22px;
+  background-image: url("https://upload.wikimedia.org/wikipedia/commons/c/ce/X_logo_2023.svg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+/* Memasukkan logo Facebook melalui CSS */
+main button[aria-label="Sign in with Facebook"] {
+  font-size: 0;
+}
+
+main button[aria-label="Sign in with Facebook"]::before {
+  content: "";
+  width: 27px;
+  height: 27px;
+  background-image: url("https://upload.wikimedia.org/wikipedia/commons/0/05/Facebook_Logo_%282019%29.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+/* Efek hover tombol sosial */
+main > div:has(button[aria-label="Sign in with Google"]) button:hover {
+  background: rgba(139, 112, 199, 0.24);
+  border-color: rgba(218, 202, 255, 0.75);
+
+  box-shadow: 0 0 18px rgba(150, 118, 213, 0.16);
+
+  transform: translateY(-3px);
+}
+
+/* Efek ketika tombol sosial ditekan */
+main > div:has(button[aria-label="Sign in with Google"]) button:active {
+  transform: translateY(0);
+}
+
+/* ==========================================
+   9. TEKS SIGN UP
+   ========================================== */
+
+/* Teks Don't have an account? */
+main > p:last-child {
+  margin-top: 24px;
+
+  color: #c8bddf;
+  font-size: 12px;
+}
+
+/* Tautan Sign Up */
+main > p:last-child a {
+  margin-left: 4px;
+
+  color: #d8c6ff;
+  font-weight: 700;
+}
+
+/* ==========================================
+   10. ANIMASI
+   ========================================== */
+
+/* Animasi panel saat halaman dibuka */
+@keyframes panelMuncul {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Animasi bintang di sudut panel */
+@keyframes bintangBerkilau {
+  0%,
+  100% {
+    opacity: 0.55;
+    text-shadow: 0 0 6px #a98bee;
+  }
+
+  50% {
+    opacity: 1;
+    text-shadow:
+      0 0 10px #e0d2ff,
+      0 0 22px #a98bee;
+  }
+}
+
+/* ==========================================
+   11. RESPONSIVE UNTUK PONSEL
+   ========================================== */
+
+@media (max-width: 480px) {
+  body {
+    padding: 20px 13px;
+    background-position: 53% center;
+  }
+
+  main {
+    padding: 37px 22px 27px;
+    border-radius: 19px;
+  }
+
+  main h1 {
+    font-size: 29px;
+  }
+
+  main h2 {
+    font-size: 15px;
+  }
+
+  main > div:has(button[aria-label="Sign in with Google"]) {
+    gap: 8px;
+  }
+
+  main > div:has(button[aria-label="Sign in with Google"]) button {
+    min-height: 45px;
+    padding: 8px 4px;
+    font-size: 12px;
+  }
+
+  main > div:has(button[aria-label="Sign in with Google"]) img {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Mengurangi animasi jika diminta oleh pengaturan perangkat */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

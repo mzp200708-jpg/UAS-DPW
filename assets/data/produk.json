@@ -1,0 +1,62 @@
+[
+  {
+    "nama": "Latte",
+    "kategori": "Minuman",
+    "harga": 25000,
+    "gambar": "https://www.brighteyedbaker.com/wp-content/uploads/2024/07/Dulce-de-Leche-Latte-Recipe.jpg"
+  },
+  {
+    "nama": "Americano",
+    "kategori": "Minuman",
+    "harga": 17000,
+    "gambar": "https://images.alodokter.com/dk0z4ums3/image/upload/v1727686091/attached_image/americano-kenali-manfaat-dan-efek-sampingnya.jpg"
+  },
+  {
+    "nama": "Luwak Coffee",
+    "kategori": "Minuman",
+    "harga": 23000,
+    "gambar": "https://5.imimg.com/data5/SELLER/Default/2023/10/355648432/ZS/LP/XZ/26832777/luwak-coffee.jpg"
+  },
+  {
+    "nama": "Espresso",
+    "kategori": "Minuman",
+    "harga": 17000,
+    "gambar": "https://villacafe.com.br/blog/wp-content/uploads/2016/03/villa-cafe-gourmet-para-site.jpg"
+  },
+  {
+    "nama": "Arabica Coffee",
+    "kategori": "Minuman",
+    "harga": 15000,
+    "gambar": "https://i.pinimg.com/736x/79/4f/6c/794f6c3e6491ab9ed80cb95104386587.jpg"
+  },
+  {
+    "nama": "Beef Yoshinoya Rice",
+    "kategori": "Makanan",
+    "harga": 32000,
+    "gambar": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgkbBfGxv5oKb3z4kKoMQrbVluHcBoAy873UPg3tx_rtr1jtrnGgTIgBmCoj_7CblTyKtHg683JDVN4ZgsWj4PNoVOf0f2rbDpeRHYfQswPJ3e0jATBS7dji_0OCyrX5wPJIqTIKEN6NYJz/s1600/Yoshinoya-Japanese-beef-rice-bowl-with-onsen-egg_2657.jpg"
+  },
+  {
+    "nama": "Chicken Katsu With Curry",
+    "kategori": "Makanan",
+    "harga": 25000,
+    "gambar": "https://tildaricelive.s3.eu-central-1.amazonaws.com/wp-content/uploads/2021/06/22092411/Chicken-Katsu-Curry.jpg"
+  },
+  {
+    "nama": "Fried Rice",
+    "kategori": "Makanan",
+    "harga": 18000,
+    "gambar": "https://assets.unileversolutions.com/recipes-v2/258052.jpg"
+  },
+  {
+    "nama": "Mac n' Cheese",
+    "kategori": "Makanan",
+    "harga": 28000,
+    "gambar": "https://iamafoodblog.b-cdn.net/wp-content/uploads/2025/02/tini-mac-cheese-4894w.jpg"
+  },
+  {
+    "nama": "French Fries",
+    "kategori": "Makanan",
+    "harga": 14000,
+    "gambar": "https://images.themodernproper.com/production/posts/2022/Homemade-French-Fries_8.jpg?w=960&h=960&q=82&fm=jpg&fit=crop&dm=1662474181&s=50bccc38a736ef0e0a6e261ad23378f4"
+  }
+]

@@ -1,0 +1,514 @@
+/* =========================
+   1. RESET
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+html {
+  min-height: 100%;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: #fff5e9;
+  background-color: #f5d6e2;
+
+  background-image: url("./my.jpg"), url("./my2.jpg");
+
+  background-repeat: no-repeat, no-repeat;
+
+  background-position:
+    right center,
+    left center;
+
+  background-size:
+    50% 100vh,
+    50% 100vh;
+
+  background-attachment: fixed, fixed;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+
+  padding: 18px 20px;
+
+  background: rgba(75, 43, 43, 0.65);
+  backdrop-filter: blur(10px);
+
+  border-bottom: 3px solid #f3a9c2;
+  box-shadow: 0 4px 15px rgba(55, 25, 30, 0.2);
+}
+
+/* Tampilan setiap tautan navbar */
+nav a {
+  color: #fff5f6;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+
+  padding: 10px 20px;
+  border-radius: 25px;
+
+  transition: 0.3s ease;
+}
+
+/* Efek saat kursor diarahkan ke tautan */
+nav a:hover {
+  background: #f5b5cc;
+  color: #542f3b;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   2. HEADER
+========================= */
+
+.header {
+  max-width: 950px;
+  margin: 0 auto 35px;
+  padding: 30px 20px;
+  text-align: center;
+
+  background: rgba(35, 22, 29, 0.88);
+  border: 2px solid #f3a8c4;
+  border-radius: 22px;
+
+  box-shadow:
+    0 0 20px rgba(238, 118, 165, 0.3),
+    inset 0 0 18px rgba(255, 190, 215, 0.05);
+
+  backdrop-filter: blur(8px);
+}
+
+.subtitle {
+  margin-bottom: 8px;
+  color: #ffb7d2;
+  font-size: 15px;
+  letter-spacing: 4px;
+}
+
+.header h1 {
+  color: #ffc5dc;
+  font-size: clamp(28px, 5vw, 48px);
+  text-shadow: 0 0 12px rgba(255, 120, 174, 0.65);
+}
+
+.description {
+  margin-top: 12px;
+  color: #f8dce7;
+  font-size: 15px;
+}
+
+/* =========================
+   3. KATALOG
+========================= */
+
+.catalog {
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px;
+
+  background: rgba(30, 20, 26, 0.91);
+  border: 2px solid rgba(255, 176, 207, 0.8);
+  border-radius: 24px;
+
+  box-shadow:
+    0 12px 35px rgba(25, 8, 17, 0.35),
+    0 0 25px rgba(245, 135, 178, 0.2);
+
+  backdrop-filter: blur(10px);
+}
+
+.catalog h2 {
+  color: #ffc1d9;
+  text-align: center;
+  font-size: 30px;
+  margin-bottom: 8px;
+}
+
+.section-desc {
+  text-align: center;
+  color: #e8b9cc;
+  margin-bottom: 25px;
+}
+
+/* =========================
+   4. TABEL MENU
+========================= */
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+
+  background: rgba(255, 239, 246, 0.06);
+  border: 1px solid rgba(255, 174, 205, 0.35);
+  border-radius: 15px;
+}
+
+caption {
+  padding: 15px;
+  color: #ffc2d9;
+  font-size: 21px;
+  font-weight: bold;
+  caption-side: top;
+}
+
+thead {
+  background: linear-gradient(135deg, #f6a6c4, #c94e7d);
+}
+
+th {
+  padding: 17px 12px;
+  color: #351421;
+  text-align: left;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+}
+
+td {
+  padding: 16px 12px;
+  border-bottom: 1px solid rgba(255, 180, 208, 0.13);
+  color: #ffeaf2;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+tbody tr:not(.category-row) {
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease;
+}
+
+tbody tr:not(.category-row):nth-child(even) {
+  background: rgba(255, 191, 216, 0.06);
+}
+
+tbody tr:not(.category-row):hover {
+  background: rgba(239, 118, 163, 0.2);
+}
+
+/* =========================
+   5. KATEGORI MENU
+========================= */
+
+.category-row td {
+  padding: 15px;
+  color: #eba0be;
+  font-size: 16px;
+  font-weight: bold;
+  letter-spacing: 1px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(185, 58, 105, 0.45),
+    rgba(66, 30, 47, 0.8)
+  );
+
+  border-bottom: 1px solid rgba(255, 170, 205, 0.3);
+}
+
+/* =========================
+   6. KOLOM HARGA
+========================= */
+
+td:last-child {
+  color: #ffb1ce;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* =========================
+   7. FOOTER
+========================= */
+
+footer {
+  max-width: 950px;
+  margin: 25px auto 0;
+  padding: 20px;
+
+  color: #ffe4ee;
+  text-align: center;
+  font-size: 13px;
+
+  background: rgba(35, 22, 29, 0.88);
+  border: 1px solid rgba(255, 176, 207, 0.55);
+  border-radius: 15px;
+
+  backdrop-filter: blur(8px);
+}
+
+/* =========================
+   8. RESPONSIVE
+========================= */
+
+@media (max-width: 800px) {
+  body {
+    padding: 20px 10px;
+    background-size:
+      auto 70vh,
+      auto 70vh;
+    background-position:
+      left top,
+      right top;
+  }
+
+  .catalog {
+    padding: 15px;
+    overflow-x: auto;
+  }
+
+  table {
+    min-width: 650px;
+  }
+
+  .header {
+    padding: 25px 15px;
+  }
+
+  .catalog h2 {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 500px) {
+  body {
+    background-size:
+      auto 50vh,
+      auto 50vh;
+  }
+
+  .catalog {
+    padding: 10px;
+  }
+
+  .header h1 {
+    font-size: 28px;
+  }
+}
+/* Hapus duplikasi html, cukup 1x */
+html {
+  min-height: 100%;
+}
+
+/* Beri jarak antara nav dan header, serta perjelas efek kaca */
+.header {
+  max-width: 950px;
+  margin: 35px auto; /* Jarak atas & bawah */
+  padding: 30px 20px;
+  text-align: center;
+  background: rgba(35, 22, 29, 0.65); /* Lebih transparan agar blur terlihat */
+  border: 2px solid #f3a8c4;
+  border-radius: 22px;
+  box-shadow:
+    0 0 20px rgba(238, 118, 165, 0.3),
+    inset 0 0 18px rgba(255, 190, 215, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); /* Dukungan Safari */
+}
+
+.catalog {
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+  padding: 30px;
+  background: rgba(30, 20, 26, 0.68); /* Lebih transparan */
+  border: 2px solid rgba(255, 176, 207, 0.8);
+  border-radius: 24px;
+  box-shadow:
+    0 12px 35px rgba(25, 8, 17, 0.35),
+    0 0 25px rgba(245, 135, 178, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+@media (max-width: 800px) {
+  body {
+    padding: 0;
+    background-image: none;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: url("./my.jpg") center / cover no-repeat;
+  }
+  table {
+    min-width: 0;
+  }
+  td {
+    background: rgba(35, 22, 29, 0.88);
+  }
+}
+
+/* KATALOG DINAMIS */
+.katalog {
+  width: min(1000px, 94%);
+  margin: 30px auto;
+  padding: 24px;
+  border-radius: 24px;
+  border: 2px solid rgba(255, 176, 207, 0.8);
+  background: rgba(30, 20, 26, 0.85);
+}
+
+.katalog h1 {
+  text-align: center;
+  color: #ffc1d9;
+  margin-bottom: 18px;
+}
+
+.kontrol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.kontrol input,
+.kontrol select {
+  flex: 1;
+  min-width: 180px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid #f3a8c4;
+  background: #fff0f6;
+  color: #351421;
+  font: inherit;
+}
+
+#info-katalog {
+  margin: 14px 0;
+  color: #e8b9cc;
+}
+
+#daftar-produk {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.kartu-menu {
+  padding: 10px;
+  text-align: center;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 180, 208, 0.35);
+  background: rgba(255, 239, 246, 0.08);
+}
+
+.kartu-menu img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.kartu-menu span {
+  display: inline-block;
+  margin: 8px 0 4px;
+  padding: 3px 12px;
+  border-radius: 20px;
+  background: #c94e7d;
+  font-size: 12px;
+}
+.kartu-menu h3 {
+  font-size: 16px;
+}
+.kartu-menu p {
+  color: #ffb1ce;
+  font-weight: bold;
+}
+
+/* KATALOG DINAMIS */
+.katalog {
+  width: min(1000px, 94%);
+  margin: 30px auto;
+  padding: 24px;
+  border-radius: 24px;
+  border: 2px solid rgba(255, 176, 207, 0.8);
+  background: rgba(30, 20, 26, 0.85);
+}
+
+.katalog h1 {
+  text-align: center;
+  color: #ffc1d9;
+  margin-bottom: 18px;
+}
+
+.kontrol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.kontrol input,
+.kontrol select {
+  flex: 1;
+  min-width: 180px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid #f3a8c4;
+  background: #fff0f6;
+  color: #351421;
+  font: inherit;
+}
+
+#info-katalog {
+  margin: 14px 0;
+  color: #e8b9cc;
+}
+
+#daftar-produk {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.kartu-menu {
+  padding: 10px;
+  text-align: center;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 180, 208, 0.35);
+  background: rgba(255, 239, 246, 0.08);
+}
+
+.kartu-menu img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.kartu-menu span {
+  display: inline-block;
+  margin: 8px 0 4px;
+  padding: 3px 12px;
+  border-radius: 20px;
+  background: #c94e7d;
+  font-size: 12px;
+}
+.kartu-menu h3 {
+  font-size: 16px;
+}
+.kartu-menu p {
+  color: #ffb1ce;
+  font-weight: bold;
+}
